@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultra-PC | 2025 Component Pro Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .product-img-container {
+            background: #2d3748; /* Dark placeholder if image is missing */
+            aspect-ratio: 16/10;
+        }
+        .category-btn.active { border-bottom: 2px solid #3b82f6; color: #3b82f6; }
+    </style>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+
+    <!-- Header -->
+    <nav class="bg-black py-4 sticky top-0 z-50 border-b border-gray-800">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <h1 class="text-3xl font-black tracking-tighter italic text-blue-500">ULTRA<span class="text-white">PC</span></h1>
+            <div class="flex gap-6 items-center">
+                <div class="relative cursor-pointer" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart text-xl"></i>
+                    <span id="cart-count" class="absolute -top-3 -right-3 bg-blue-600 text-[10px] w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Category Selector -->
+    <div class="bg-gray-800 overflow-x-auto whitespace-nowrap">
+        <div class="container mx-auto px-6 flex gap-8">
+            <button onclick="filterProducts('All')" class="category-btn active py-4 text-sm font-bold uppercase tracking-widest">All</button>
+            <button onclick="filterProducts('GPU')" class="category-btn py-4 text-sm font-bold uppercase tracking-widest">Graphics Cards</button>
+            <button onclick="filterProducts('CPU')" class="category-btn py-4 text-sm font-bold uppercase tracking-widest">Processors</button>
+            <button onclick="filterProducts('Motherboard')" class="category-btn py-4 text-sm font-bold uppercase tracking-widest">Motherboard</button>
+            <button onclick="filterProducts('Cooling')" class="category-btn py-4 text-sm font-bold uppercase tracking-widest">Cooling</button>
+            <button onclick="filterProducts('PSU')" class="category-btn py-4 text-sm font-bold uppercase tracking-widest">Power Supply</button>
+            <button onclick="filterProducts('RAM')" class="category-btn py-4 text-sm font-bold uppercase tracking-widest">Memory</button>
+            <button onclick="filterProducts('Storage')" class="category-btn py-4 text-sm font-bold uppercase tracking-widest">Storage</button>
+            <button onclick="filterProducts('Case')" class="category-btn py-4 text-sm font-bold uppercase tracking-widest">Cases</button>
+            <button onclick="filterProducts('Peripherals')" class="category-btn py-4 text-sm font-bold uppercase tracking-widest">Peripherals</button>
+        </div>
+    </div>
+
+    <!-- Product Grid -->
+    <main class="container mx-auto px-6 py-10">
+        <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Products injected here -->
+        </div>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-y-0 right-0 w-full md:w-96 bg-gray-800 shadow-2xl transform translate-x-full transition-transform duration-300 z-[60] p-6 flex flex-col">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold uppercase italic">Your Build List</h2>
+            <button onclick="toggleCart()" class="text-3xl">&times;</button>
+        </div>
+        <div id="cart-items" class="flex-grow overflow-y-auto space-y-4"></div>
+        <div class="border-t border-gray-700 pt-6 mt-6">
+            <div class="flex justify-between text-2xl font-bold mb-6 italic">
+                <span>TOTAL:</span>
+                <span class="text-blue-500">$<span id="cart-total">0</span></span>
+            </div>
+            <button class="w-full bg-blue-600 hover:bg-blue-700 py-4 rounded font-black uppercase tracking-widest">Purchase Rig</button>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            // --- GPU LINEUP (NVIDIA) ---
+            { id: 1, category: "GPU", name: "GeForce RTX 5090", brand: "NVIDIA", price: 1999, img: "images/gpu/rtx5090.jpg", desc: "Blackwell Architecture, 32GB GDDR7." },
+            { id: 2, category: "GPU", name: "GeForce RTX 5080", brand: "NVIDIA", price: 1199, img: "images/gpu/rtx5080.jpg", desc: "16GB GDDR7. Ultimate 4K gaming." },
+            { id: 3, category: "GPU", name: "GeForce RTX 5070", brand: "NVIDIA", price: 599, img: "images/gpu/rtx5070.jpg", desc: "The perfect 1440p high-refresh card." },
+            { id: 4, category: "GPU", name: "GeForce RTX 5060 Ti", brand: "NVIDIA", price: 399, img: "images/gpu/rtx5060ti.jpg", desc: "Efficient power for mid-range builds." },
+            { id: 5, category: "GPU", name: "GeForce RTX 5050", brand: "NVIDIA", price: 249, img: "images/gpu/rtx5050.jpg", desc: "Entry-level Gen 5 performance." },
+
+            // --- GPU LINEUP (AMD) ---
+            { id: 6, category: "GPU", name: "Radeon RX 7900 XTX", brand: "AMD", price: 999, img: "images/gpu/rx7900xtx.jpg", desc: "RDNA 4 flagship. 24GB Memory." },
+            { id: 7, category: "GPU", name: "Radeon RX 9080 XT", brand: "AMD", price: 749, img: "images/gpu/rx9080xt.jpg", desc: "High-end RDNA 4 performance." },
+            { id: 8, category: "GPU", name: "Radeon RX 9070 XT", brand: "AMD", price: 549, img: "images/gpu/rx9070xt.jpg", desc: "The mid-range AMD king." },
+            { id: 9, category: "GPU", name: "Radeon RX 9060 XT", brand: "AMD", price: 349, img: "images/gpu/rx9060xt.jpg", desc: "Optimized 1080p Ultra performance." },
+
+            // --- INTEL GPU ---
+            { id: 10, category: "GPU", name: "Arc B580 Battlemage", brand: "Intel", price: 449, img: "images/gpu/b580.jpg", desc: "Intel's best discrete GPU yet." },
+
+            // --- CPU LINEUP ---
+            { id: 11, category: "CPU", name: "Ryzen 9 9950X", brand: "AMD", price: 649, img: "images/cpu/r9-9950x.jpg", desc: "16 Core Zen 5 Powerhouse." },
+            { id: 12, category: "CPU", name: "Ryzen 7 9800X3D", brand: "AMD", price: 479, img: "images/cpu/r7-9800x3d.jpg", desc: "World's fastest gaming processor." },
+            { id: 13, category: "CPU", name: "Core Ultra 9 285K", brand: "Intel", price: 589, img: "images/cpu/9-285k.jpg", desc: "New Arrow Lake Architecture." },
+            { id: 14, category: "CPU", name: "Core Ultra 7 265K", brand: "Intel", price: 399, img: "images/cpu/7-265k.jpg", desc: "High-end efficiency and gaming." },
+
+            // --- MOTHERBOARDS ---
+            { id: 22, category: "Motherboard", name: "ROG Crosshair X870E Hero", brand: "ASUS", price: 699, img: "images/motherboard/asus.jpg", desc: "High-end AM5 motherboard for Ryzen 9000." },
+            { id: 23, category: "Motherboard", name: "MPG Z890 Carbon WiFi", brand: "MSI", price: 499, img: "images/motherboard/msi.jpg", desc: "LGA 1851 socket for Intel Core Ultra 200." },
+
+            // --- COOLING ---
+            { id: 24, category: "Cooling", name: "Kraken Elite 360 RGB", brand: "NZXT", price: 279, img: "images/cooler/nzxt.jpg", desc: "360mm AIO with customizable LCD screen." },
+            { id: 25, category: "Cooling", name: "NH-D15 G2", brand: "Noctua", price: 149, img: "images/cooler/noctua.jpg", desc: "The king of air cooling, second generation." },
+
+            // --- POWER SUPPLY ---
+            { id: 26, category: "PSU", name: "RM1000x Shift", brand: "Corsair", price: 189, img: "images/psu/rm1000x.jpg", desc: "80+ Gold Fully Modular with side connectors." },
+            { id: 27, category: "PSU", name: "Toughpower TF1 1550W", brand: "Thermaltake", price: 399, img: "images/psu/tf1.jpg", desc: "Titanium rated power for 5090 builds." },
+
+            // --- RAM & STORAGE ---
+            { id: 15, category: "RAM", name: "64GB DDR5 8000MHz", brand: "G.Skill", price: 329, img: "images/ram/ddr5.jpg", desc: "Trident Z5 Royal Series." },
+            { id: 16, category: "Storage", name: "4TB Gen5 SSD", brand: "Samsung", price: 399, img: "images/storage/4tb.jpg", desc: "14,000 MB/s read speeds." },
+
+            // --- CASES ---
+            { id: 17, category: "Case", name: "O11 Vision Chrome", brand: "Lian Li", price: 199, img: "images/case/lianli.jpg", desc: "Three-sided tempered glass." },
+            { id: 18, category: "Case", name: "H9 Elite White", brand: "NZXT", price: 239, img: "images/case/nzxt.jpg", desc: "Dual-chamber airflow excellence." },
+
+            // --- PERIPHERALS ---
+            { id: 19, category: "Peripherals", name: "4K OLED 240Hz", brand: "Samsung", price: 1199, img: "images/peripherals/monitor.jpg", desc: "Odyssey G8 OLED." },
+            { id: 20, category: "Peripherals", name: "Wooting 80HE", brand: "Wooting", price: 289, img: "images/peripherals/keyboard.jpg", desc: "Analog Hall Effect Keyboard." },
+            { id: 21, category: "Peripherals", name: "G Pro Superlight 3", brand: "Logitech", price: 159, img: "images/peripherals/mouse.jpg", desc: "Next-gen wireless sensor." }
+        ];
+
+        let cart = [];
+
+        function renderProducts(filter = 'All') {
+            const grid = document.getElementById('product-grid');
+            const filtered = filter === 'All' ? products : products.filter(p => p.category === filter);
+            
+            grid.innerHTML = filtered.map(p => `
+                <div class="bg-gray-800 rounded-lg overflow-hidden border border-gray-700 flex flex-col group">
+                    <div class="product-img-container overflow-hidden">
+                        <img src="${p.img}" alt="${p.name}" onerror="this.style.opacity='0'" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <span class="text-blue-500 text-[10px] font-bold tracking-widest uppercase">${p.brand}</span>
+                        <h3 class="text-lg font-bold mt-1">${p.name}</h3>
+                        <p class="text-gray-400 text-xs mt-2 flex-grow">${p.desc}</p>
+                        <div class="flex justify-between items-center mt-6">
+                            <span class="text-xl font-black italic">$${p.price}</span>
+                            <button onclick="addToCart(${p.id})" class="bg-white text-black px-4 py-2 rounded font-bold text-xs hover:bg-blue-500 hover:text-white transition">BUY NOW</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterProducts(cat) {
+            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            renderProducts(cat);
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            updateCart();
+            if(window.innerWidth > 768) toggleCart(true);
+        }
+
+        function updateCart() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const container = document.getElementById('cart-items');
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="flex gap-4 items-center bg-gray-900 p-3 rounded">
+                    <img src="${item.img}" class="w-12 h-12 object-cover rounded bg-gray-700">
+                    <div class="flex-1">
+                        <div class="text-xs font-bold truncate">${item.name}</div>
+                        <div class="text-blue-500 font-bold">$${item.price}</div>
+                    </div>
+                    <button onclick="removeItem(${idx})" class="text-gray-500 hover:text-red-500"><i class="fas fa-trash"></i></button>
+                </div>
+            `).join('');
+            const total = cart.reduce((s, i) => s + i.price, 0);
+            document.getElementById('cart-total').innerText = total.toLocaleString();
+        }
+
+        function removeItem(idx) {
+            cart.splice(idx, 1);
+            updateCart();
+        }
+
+        function toggleCart(forceOpen = false) {
+            const sidebar = document.getElementById('cart-sidebar');
+            if(forceOpen) sidebar.classList.remove('translate-x-full');
+            else sidebar.classList.toggle('translate-x-full');
+        }
+
+        // Run on load
+        renderProducts();
+    </script>
+</body>
+</html>
